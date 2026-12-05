@@ -3,171 +3,412 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pre-diagnóstico · BuzzBlend</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#060606">
+<meta name="description" content="Pre-diagnóstico de Closer Search para BuzzBlend">
+<title>BuzzBlend · Pre-diagnóstico · Closer Search</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 34'%3E%3Cpath d='M15 1 28.5 9v16L15 33 1.5 25V9Z' fill='%23060606' stroke='%23C9A84C' stroke-width='2'/%3E%3Cpath d='m9.5 17.5 4 4 7.5-8.5' fill='none' stroke='%23C9A84C' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: pre-diagnóstico para el cliente, cercano, directo y respetuoso
-   IDEA: dosier de diagnóstico en negro y oro de Closer Search
-   PICTURE: el recorrido de una reunión, de la puerta abierta al cliente
-   COLOUR and TYPE: void #060606, oro #C9A84C, marfil; Cormorant Garamond + DM Sans
-   LAYOUT: conclusión, lo que vemos, recorrido, dónde actuaríamos, fases, agenda, pasos */
-:root{color-scheme:light dark;--bg:light-dark(#faf8f3,#060606);--bg2:light-dark(#f1ede2,#0f0f0d);--ink:light-dark(#141412,#EDEAE2);--dim:light-dark(#5d594f,#9a968a);--gold:light-dark(#9a7a22,#C9A84C);--line:light-dark(rgba(154,122,34,.28),rgba(201,168,76,.2))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--void:#060606;--void2:#0d0d0c;--card:#121211;--card2:#171715;--gold:#C9A84C;--gold2:#E3C77A;--goldd:rgba(201,168,76,.14);--ink:#EDEAE2;--dim:#a39e92;--dim2:#7d786d;--line:rgba(201,168,76,.18);--line2:rgba(237,234,226,.08);--r:14px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:var(--void);color:var(--ink);font:17px/1.7 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 p,li{text-align:justify;hyphens:none;-webkit-hyphens:none}
-h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
-h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,3.4vw,34px);color:var(--gold)}
-h3{font-size:17px;margin:0 0 .3em}
-.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:900px;margin:0 auto}
-.alt{background:var(--bg2);border-block:1px solid var(--line)}
 a{color:var(--gold)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+::selection{background:var(--gold);color:var(--void)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.eyebrow{font-family:"Cinzel",serif;letter-spacing:.18em;font-size:12.5px;color:var(--gold);text-transform:uppercase}
+.gold{color:var(--gold)}
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.on{background:rgba(6,6,6,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-family:"Cinzel",serif;letter-spacing:.06em;font-size:15px;white-space:nowrap}
+.logo b{color:var(--gold);font-weight:600}
+.links{display:flex;gap:22px;font-size:14px}
+.links a{color:var(--dim);text-decoration:none;transition:color .2s}
+.links a:hover,.links a.act{color:var(--gold)}
+.nav .cta-s{font-size:14px;padding:9px 16px;border:1px solid var(--gold);border-radius:40px;text-decoration:none;white-space:nowrap}
+.bar{position:absolute;left:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0}
+@media(max-width:980px){.links{display:none}}
+/* hero */
+.hero{min-height:100svh;display:grid;align-items:center;position:relative;overflow:hidden;padding:120px 0 80px}
+.hero::before{content:"";position:absolute;inset:-20%;background:radial-gradient(60% 50% at 75% 35%,rgba(201,168,76,.16),transparent 60%),radial-gradient(40% 40% at 10% 90%,rgba(201,168,76,.08),transparent 60%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(70% 60% at 60% 40%,#000,transparent);-webkit-mask-image:radial-gradient(70% 60% at 60% 40%,#000,transparent);pointer-events:none;opacity:.6}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:40px;align-items:center}
+.hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(46px,8vw,104px);line-height:.95;margin:22px 0 18px;letter-spacing:-.01em;text-wrap:balance}
+.hero h1 em{font-style:italic;color:var(--gold);font-weight:500}
+.hero .lead{font-size:clamp(18px,2vw,21px);color:#cfcabe;max-width:58ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:34px;font-size:14px;color:var(--dim)}
+.meta b{display:block;color:var(--ink);font-weight:500;font-size:15px}
+.seal{width:min(100%,360px);justify-self:center;aspect-ratio:1}
+.seal path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.4s .3s cubic-bezier(.6,0,.2,1) forwards}
+.seal .ck{stroke-dasharray:60;stroke-dashoffset:60;animation:draw 1s 2.1s ease forwards}
+.seal circle{animation:spin 60s linear infinite;transform-origin:50% 50%}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes spin{to{transform:rotate(360deg)}}
+.scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:var(--dim2);z-index:1;text-transform:uppercase}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.seal{width:200px;order:-1;justify-self:start}}
+/* sections */
+.sec{padding:clamp(80px,11vw,140px) 0;border-top:1px solid var(--line2);position:relative}
+.sec.alt{background:var(--void2)}
+.head{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:end;margin-bottom:clamp(36px,5vw,60px)}
+.head h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(36px,5vw,62px);line-height:1;margin:14px 0 0;text-wrap:balance}
+.head p{margin:0;color:#cfcabe;font-size:18px}
+.num{font-family:"Cinzel",serif;color:var(--gold);font-size:13px;letter-spacing:.2em}
+@media(max-width:860px){.head{grid-template-columns:1fr}}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.kpi{background:var(--void);padding:30px 26px}
+.kpi b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.kpi span{display:block;margin-top:10px;color:var(--dim);font-size:15px;line-height:1.45;text-align:left}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.ins{border-left:2px solid var(--gold);padding:4px 0 4px 20px}
+.ins p{margin:0}
+@media(max-width:860px){.insights{grid-template-columns:1fr}}
+/* two col */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.two p:first-child{margin-top:0}
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pill{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:22px}
+.pill b{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;color:var(--gold);display:block;line-height:1.1}
+.pill span{color:var(--dim);font-size:15px;display:block;margin-top:6px;line-height:1.5;text-align:left}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{border:1px solid var(--line);border-radius:40px;padding:7px 15px;font-size:14px;color:#d8d3c6;background:rgba(201,168,76,.05)}
+/* evolution */
+.evo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;margin-bottom:56px}
+.evo::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:linear-gradient(90deg,var(--line),var(--gold),var(--line))}
+.evo div{padding:34px 20px 0 0;position:relative}
+.evo div::before{content:"";position:absolute;top:3px;left:0;width:13px;height:13px;border-radius:50%;background:var(--void2);border:2px solid var(--gold)}
+.evo b{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--gold);font-weight:600;display:block;line-height:1}
+.evo span{display:block;color:#cfcabe;font-size:15px;margin-top:8px;line-height:1.5;text-align:left}
+@media(max-width:860px){.evo{grid-template-columns:1fr 1fr;row-gap:24px}.evo::before{display:none}}
+.stairs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end}
+.step{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line2);border-top:2px solid var(--gold);border-radius:10px 10px 4px 4px;padding:18px 16px;display:flex;flex-direction:column;justify-content:flex-end}
+.step:nth-child(1){min-height:150px}.step:nth-child(2){min-height:190px}.step:nth-child(3){min-height:230px}.step:nth-child(4){min-height:270px}.step:nth-child(5){min-height:310px}.step:nth-child(6){min-height:350px;background:linear-gradient(180deg,rgba(201,168,76,.22),var(--card));border-color:var(--line)}
+.step i{font-style:normal;font-family:"Cinzel",serif;font-size:11px;letter-spacing:.15em;color:var(--dim2)}
+.step b{display:block;font-size:16px;line-height:1.3;margin:6px 0}
+.step em{font-style:normal;font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--gold);font-weight:600;line-height:1}
+.step small{display:block;color:var(--dim);font-size:13px;margin-top:8px;line-height:1.4}
+@media(max-width:980px){.stairs{grid-template-columns:repeat(3,minmax(0,1fr))}.step{min-height:0!important}}
+@media(max-width:560px){.stairs{grid-template-columns:1fr 1fr}}
+.foot{font-size:14px;color:var(--dim2);margin-top:18px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:26px;transition:border-color .3s,transform .3s}
+.card:hover{border-color:var(--line);transform:translateY(-3px)}
+.card .ic{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);margin-bottom:18px}
+.card h3{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;margin:0 0 8px;line-height:1.1}
+.card p{margin:0;color:#cfcabe;font-size:15.5px}
+.card .big{font-family:"Cormorant Garamond",serif;font-size:44px;color:var(--gold);line-height:1;display:block;margin-bottom:8px}
+/* funnel */
+.funnel{display:grid;gap:10px;margin-top:8px}
+.fn{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+.fn span{font-size:14px;color:var(--dim);text-align:right}
+.fn i{display:block;height:46px;border-radius:6px;background:linear-gradient(90deg,var(--gold),rgba(201,168,76,.45));position:relative}
+.fn i.leak{background:repeating-linear-gradient(135deg,rgba(201,168,76,.32) 0 8px,rgba(201,168,76,.12) 8px 16px);border:1px dashed var(--gold)}
+.fn i em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:var(--void);font-weight:600}
+.fn i.leak em{color:var(--gold2)}
+@media(max-width:560px){.fn{grid-template-columns:1fr;gap:6px}.fn span{text-align:left}}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.list li{padding-left:30px;position:relative}
+.list li::before{content:"";position:absolute;left:0;top:.62em;width:14px;height:1px;background:var(--gold)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.vs>div{border-radius:var(--r);padding:30px;background:var(--card);border:1px solid var(--line2)}
+.vs>div.warn{border-color:var(--line);background:linear-gradient(160deg,rgba(201,168,76,.1),var(--card) 55%)}
+.vs h3{font-family:"Cormorant Garamond",serif;font-size:28px;margin:0 0 18px;font-weight:600}
+@media(max-width:860px){.vs{grid-template-columns:1fr}}
+.qs{counter-reset:q;display:grid;gap:12px;margin-top:22px}
+.qs li{list-style:none;counter-increment:q;padding:18px 20px 18px 64px;position:relative;background:var(--void);border:1px solid var(--line2);border-radius:10px}
+.qs li::before{content:"0" counter(q);position:absolute;left:20px;top:16px;font-family:"Cinzel",serif;color:var(--gold);font-size:15px}
+.qs b{display:block;margin-bottom:2px}
+/* fronts */
+.fronts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.front{border:1px solid var(--line2);border-radius:var(--r);padding:34px;background:var(--card);position:relative;overflow:hidden}
+.front::after{content:attr(data-n);position:absolute;right:20px;top:-8px;font-family:"Cormorant Garamond",serif;font-size:120px;color:rgba(201,168,76,.07);font-weight:600;line-height:1}
+.front h3{font-family:"Cormorant Garamond",serif;font-size:30px;margin:0 0 10px;font-weight:600;position:relative;z-index:1}
+.front p{margin:0;color:#cfcabe;position:relative;z-index:1}
+.front .tag{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-family:"Cinzel",serif}
+@media(max-width:860px){.fronts{grid-template-columns:1fr}}
+.care{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.care div{border-top:1px solid var(--gold);padding-top:16px}
+.care b{display:block;font-size:16px;margin-bottom:6px}
+.care p{margin:0;font-size:15px;color:var(--dim)}
+@media(max-width:860px){.care{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.care{grid-template-columns:1fr}}
+/* flow to guide */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-bottom:48px}
+.fl{padding:26px 24px;border:1px solid var(--line2);background:var(--card);position:relative}
+.fl:first-child{border-radius:var(--r) 0 0 var(--r)}.fl:last-child{border-radius:0 var(--r) var(--r) 0;background:linear-gradient(160deg,rgba(201,168,76,.16),var(--card) 60%);border-color:var(--line)}
+.fl+.fl{border-left:0}
+.fl i{font-style:normal;font-family:"Cinzel",serif;font-size:12px;letter-spacing:.15em;color:var(--gold)}
+.fl b{display:block;font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:600;margin:8px 0 6px;line-height:1.1}
+.fl span{color:var(--dim);font-size:14.5px;line-height:1.5;display:block;text-align:left}
+@media(max-width:860px){.flow{grid-template-columns:1fr 1fr}.fl{border-radius:0!important;border-left:1px solid var(--line2)!important}}
+.window{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0a0a09;box-shadow:0 40px 120px -40px rgba(201,168,76,.25)}
+.wbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line2);background:#0f0f0e}
+.wbar i{width:10px;height:10px;border-radius:50%;background:#2a2926}
+.wbar span{margin-left:10px;font-size:13px;color:var(--dim)}
+.wtabs{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line2);overflow-x:auto;scrollbar-width:none}
+.wtabs button{flex:none;border:1px solid var(--line);background:transparent;color:#d8d3c6;border-radius:40px;padding:7px 14px;font:500 13px "DM Sans",sans-serif;cursor:pointer}
+.wtabs button.on{background:var(--gold);color:var(--void);border-color:var(--gold)}
+.wtabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wbody{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);min-height:300px}
+.wmain{padding:28px;border-right:1px solid var(--line2)}
+.wmain .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-family:"Cinzel",serif}
+.wmain h4{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,2.4vw,28px);font-weight:500;line-height:1.3;margin:10px 0 18px;text-align:left}
+.wmain .src{font-size:13px;color:var(--dim2);margin-top:18px;text-align:left}
+.ans{display:grid;gap:8px}
+.ans span{border:1px solid var(--line2);border-radius:8px;padding:10px 14px;font-size:14.5px;color:#d8d3c6}
+.wside{padding:24px;font-size:14px;color:var(--dim)}
+.wside b{display:block;color:var(--ink);font-size:14px;margin:14px 0 4px}
+.wside b:first-child{margin-top:0}
+@media(max-width:760px){.wbody{grid-template-columns:1fr}.wmain{border-right:0;border-bottom:1px solid var(--line2)}}
+/* timeline */
+.tl{display:grid;gap:0;border-left:1px solid var(--line);margin-left:8px}
+.tl div{padding:0 0 34px 34px;position:relative}
+.tl div::before{content:"";position:absolute;left:-7px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--void);border:2px solid var(--gold)}
+.tl i{font-style:normal;font-family:"Cinzel",serif;font-size:12px;letter-spacing:.15em;color:var(--gold)}
+.tl b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;margin:4px 0;line-height:1.15}
+.tl p{margin:0;color:#cfcabe}
+.money{margin-top:36px;padding:28px 30px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(120deg,rgba(201,168,76,.12),transparent 70%);display:flex;gap:22px;align-items:center}
+.money b{font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--gold);line-height:1;white-space:nowrap}
+.money p{margin:0}
+@media(max-width:560px){.money{flex-direction:column;align-items:flex-start}}
+/* final */
+.final{text-align:center;padding:clamp(100px,14vw,170px) 0;position:relative;overflow:hidden;border-top:1px solid var(--line2)}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 50% 100%,rgba(201,168,76,.2),transparent 70%)}
+.final .wrap{position:relative}
+.final h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(40px,6vw,76px);line-height:1;margin:16px auto 20px;max-width:16ch;text-wrap:balance}
+.final p{max-width:62ch;margin:0 auto;color:#cfcabe;text-align:center}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:16px 30px;border-radius:60px;background:var(--gold);color:var(--void);font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s;font-family:"DM Sans",sans-serif}
+.btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn.ghost:hover{background:rgba(201,168,76,.1)}
+.btn:focus-visible,.cta-s:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.final .btn{margin-top:38px}
+.sign{border-top:1px solid var(--line2);padding:48px 0 56px}
+.sign .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-end}
+.sign .n{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;line-height:1.1}
+.sign .r{color:var(--dim);font-size:14.5px}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.seal path,.seal .ck{stroke-dashoffset:0}}
+/* ajustes */
+.hero h1{font-size:clamp(46px,7vw,92px)}
+.hero h1 em{display:block;font-size:.6em;line-height:1.08;margin-top:.18em}
+.head{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.head h2{font-size:clamp(34px,4.4vw,56px)}
+.kpi b{white-space:nowrap;font-size:clamp(38px,4.2vw,58px)}
+.money b{flex:none;white-space:nowrap}
+#captacion .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.care{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 36px}
+@media(max-width:560px){.care{grid-template-columns:1fr}}
+.step small,.fl span,.evo span,.kpi span,.pill span{text-align:left}
+
+
+.stairs.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stairs.s4 .step:nth-child(1){min-height:170px}.stairs.s4 .step:nth-child(2){min-height:250px;background:linear-gradient(180deg,rgba(201,168,76,.22),var(--card));border-color:var(--line)}.stairs.s4 .step:nth-child(3){min-height:300px;background:linear-gradient(180deg,var(--card2),var(--card));border-color:var(--line2)}.stairs.s4 .step:nth-child(4){min-height:350px;background:linear-gradient(180deg,var(--card2),var(--card));border-color:var(--line2)}
+@media(max-width:980px){.stairs.s4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card .big.sm{font-size:30px;line-height:1.15}
 </style>
 </head>
 <body>
+<nav class="nav" id="nav"><div class="wrap">
+<a class="logo" href="#top"><svg width="26" height="30" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 1 28.5 9v16L15 33 1.5 25V9Z" fill="none" stroke="#C9A84C" stroke-width="1.6"/><path d="m9.5 17.5 4 4 7.5-8.5" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CLOSER <b>SEARCH</b></span></a>
+<div class="links"><a href="#resumen">Resumen</a><a href="#negocio">Negocio</a><a href="#oferta">Oferta</a><a href="#captacion">Captación</a><a href="#vemos">Lo que vemos</a><a href="#equipo">Equipo de cierre</a><a href="#guia">Guía de llamada</a><a href="#arranque">Arranque</a></div>
+<a class="cta-s" href="cuestionario.html">Cuestionario</a>
+</div><i class="bar" id="bar"></i></nav>
 
-<style>
-.kick{color:var(--gold);font-weight:600;font-size:14px;margin-bottom:12px}
-.lead{font-size:18px}
-.meta{color:var(--dim);font-size:14.5px;margin-top:14px}
-</style>
-<header class="band"><div class="wrap">
-<div class="kick">Closer Search · Pre-diagnóstico para BuzzBlend · llamada del lunes 7 de diciembre, 15:00</div>
-<h1>Vuestro equipo ya abre las puertas; lo que falta es quien convierta cada reunión en cliente</h1>
-<p class="lead">Nelo, después de nuestra primera conversación y de estudiar BuzzBlend, lo vemos así. Tenéis un producto bien definido, el Sprint Digital 30D, casos reales con resultados y un equipo de prospección que ya genera reuniones. El siguiente paso que planteáis, escalar con campañas en Meta Ads y otras plataformas, va a multiplicar esas reuniones. Para que ese crecimiento se convierta en clientes hace falta un equipo dedicado al cierre, y ahí es donde encaja Closer Search.</p>
-<p class="meta">Este documento prepara la llamada del lunes. Es un primer análisis a partir de vuestra web, de lo que hablamos y de nuestra experiencia montando equipos de cierre; lo afinaremos con vuestras respuestas al cuestionario de diagnóstico.</p>
-</div></header>
+<header class="hero" id="top"><div class="wrap">
+<div>
+<div class="eyebrow">Pre-diagnóstico · Diciembre 2026</div>
+<h1>BuzzBlend<br><em>de la reunión a la decisión</em></h1>
+<p class="lead">Lo que hemos entendido de BuzzBlend, lo que vemos desde fuera y cómo un equipo de cierre formado en vuestro método puede convertir las reuniones que ya generáis, y las que traerán los anuncios, en clientes del Sprint Digital 30D.</p>
+<div class="meta"><div>Para<b>Nelo García Fuentes</b></div><div>Preparado por<b>Closer Search</b></div><div>Llamada<b>Lunes 7 de diciembre, 15:00</b></div></div>
+</div>
+<svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="94" fill="none" stroke="rgba(201,168,76,.25)" stroke-width="1" stroke-dasharray="2 6"/><path d="M100 22 168 61v78l-68 39-68-39V61Z" fill="none" stroke="#C9A84C" stroke-width="2.2"/><path d="M100 44 148 72v56l-48 28-48-28V72Z" fill="none" stroke="rgba(201,168,76,.4)" stroke-width="1"/><path class="ck" d="m76 102 17 17 32-36" fill="none" stroke="#E3C77A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div><div class="scroll">Desliza</div></header>
 
-<style>
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
-.cards div{background:var(--bg);padding:18px 20px}
-.cards b{display:block;color:var(--gold);font-size:16px;margin-bottom:4px}
-.cards p{margin:0;font-size:15.5px}
-</style>
-<section class="band alt"><div class="wrap">
-<h2>Lo que ya tenéis a favor</h2>
-<div class="cards">
-<div><b>Un producto que se puede cerrar en una llamada</b><p>El Sprint Digital 30D tiene alcance cerrado, fecha de fin y entregables claros. Es justo el tipo de oferta que un equipo de cierre puede presentar y defender bien.</p></div>
-<div><b>Pruebas con nombre</b><p>RevSuite, Grupo SICO y Ángeles de la Guarda son casos concretos que ayudan a que un gerente confíe en vosotros antes de decidir.</p></div>
-<div><b>Un equipo que genera reuniones</b><p>La parte más dura del recorrido, conseguir que una empresa que no os conoce acepte hablar, ya la estáis haciendo.</p></div>
-<div><b>Un recorrido natural de cliente</b><p>Diagnóstico gratuito, sprint, implantación por fases y acompañamiento. Cada cliente cerrado puede crecer con vosotros.</p></div>
+<section class="sec" id="resumen"><div class="wrap">
+<div class="head rv"><div><div class="num">01 · En resumen</div><h2>Ya abrís puertas; ahora toca convertirlas en clientes</h2></div><p>El reto de BuzzBlend no está en saber qué ofrecer ni en conseguir reuniones. Está en llevar cada reunión hasta una decisión, y en estar preparados para el volumen que traerán los anuncios.</p></div>
+<div class="kpis rv">
+<div class="kpi"><b>+400</b><span>reuniones generadas en 90 días con los flujos que diseñasteis para RevSuite</span></div>
+<div class="kpi"><b>−90 %</b><span>de bajas tempranas en Grupo SICO con un agente de WhatsApp</span></div>
+<div class="kpi"><b data-n="30">30</b><span>días y 8 sesiones para entregar una hoja de ruta digital completa con el Sprint</span></div>
+<div class="kpi"><b data-n="3">3</b><span>casos publicados con nombre y resultado</span></div>
+</div>
+<div class="insights">
+<div class="ins rv"><p>Tenéis un producto que se puede explicar y decidir en una conversación, con alcance cerrado, fecha de fin y entregables claros.</p></div>
+<div class="ins rv"><p>Vuestro equipo de prospección ya hace la parte más dura del recorrido, que es conseguir que una empresa que no os conoce acepte hablar.</p></div>
+<div class="ins rv"><p>Hoy nadie se dedica solo a cerrar. Cada reunión depende del tiempo que quede libre entre la consultoría y la entrega.</p></div>
 </div>
 </div></section>
 
-<style>
-.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:18px 0 8px;counter-reset:s}
-.path div{position:relative;border:1px solid var(--line);background:var(--bg2);padding:14px 14px 12px}
-.path div::before{counter-increment:s;content:counter(s);display:block;font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1;color:var(--gold)}
-.path b{display:block;font-size:15px}
-.path span{display:block;font-size:14px;color:var(--dim)}
-.path .hot{border-color:var(--gold);background:var(--bg)}
-.points{padding-left:1.1em;margin:14px 0 0}.points li{margin-bottom:.7em}
-</style>
-<section class="band"><div class="wrap">
-<h2>Dónde se puede escapar hoy la venta</h2>
-<p>No es una cuestión de personas, sino de cómo está montado el recorrido. Hoy cada reunión pasa por estos pasos, y el punto que decide si una empresa se convierte en cliente es la reunión de diagnóstico.</p>
-<div class="path">
-<div><b>Prospección</b><span>Vuestro equipo abre la conversación</span></div>
-<div><b>Cita</b><span>La empresa acepta una reunión</span></div>
-<div class="hot"><b>Diagnóstico</b><span>Se cualifica, se diagnostica y se intenta cerrar</span></div>
-<div><b>Propuesta</b><span>Sprint con precio y fecha</span></div>
-<div><b>Cliente</b><span>Y después, implantación</span></div>
+<section class="sec alt" id="negocio"><div class="wrap">
+<div class="head rv"><div><div class="num">02 · A qué os dedicáis</div><h2>Transformación digital con fecha de fin</h2></div><p>Acompañáis a pymes en crecimiento que saben que tienen que digitalizarse, pero no saben por dónde empezar ni en quién confiar.</p></div>
+<div class="two">
+<div class="rv">
+<p>Vuestra diferencia frente a una agencia de automatización es clara. No instaláis herramientas sin entender el negocio. Primero auditáis procesos y tecnología, después diseñáis la arquitectura y solo entonces ejecutáis, con el equipo del cliente formado para que la adopción no dependa de vosotros.</p>
+<p>Detrás está una idea que vuestros clientes reconocen enseguida. La transformación digital no suele fallar por la tecnología, sino por la gente. Por eso cada proyecto termina con un equipo capacitado y sin dependencia externa.</p>
+<div class="chips"><span class="chip">Diagnóstico de madurez</span><span class="chip">Estrategia de valor</span><span class="chip">Arquitectura tecnológica</span><span class="chip">Hoja de ruta</span></div>
 </div>
-<ul class="points">
-<li><b>Vuestro equipo hace la parte más dura sin ver cómo termina su trabajo.</b> Cuando una cita no se convierte en cliente, el esfuerzo de quien la consiguió se pierde. Un equipo de cierre que lleve cada reunión hasta el final, y que les cuente qué pasó en cada una, le da sentido a ese trabajo.</li>
-<li><b>En una sola reunión se intenta hacer todo.</b> Cualificar, diagnosticar y cerrar a la vez, y en una pyme muchas veces sin la persona que firma. Separar esos pasos y asegurar que el decisor está presente cambia el resultado.</li>
-<li><b>El seguimiento depende del tiempo que quede libre.</b> Quien no decide en la reunión necesita un seguimiento con fecha y persona responsable, o la propuesta se enfría.</li>
-<li><b>Los leads de anuncios se enfrían en horas, no en días.</b> Hoy el formulario de la web promete respuesta en hasta 7 días. Con anuncios, cada lead que no se atiende rápido es inversión que se pierde.</li>
-<li><b>Antes de pagar por cada lead, conviene que quien os busque encuentre pruebas.</b> Con los tres casos que ya tenéis hay material para que vuestro LinkedIn e Instagram respalden lo que el equipo contará en la llamada.</li>
-</ul>
-</div></section>
-
-<style>
-.opp{padding-left:1.2em;margin:12px 0 0}.opp li{margin-bottom:.8em}
-</style>
-<section class="band alt"><div class="wrap">
-<h2>Dónde actuaría el equipo de cierre</h2>
-<ol class="opp">
-<li><b>En las reuniones que ya agenda vuestro equipo de prospección.</b> El equipo de cierre recibe cada cita con una ficha mínima (empresa, tamaño, quién decide, qué le preocupa) y la lleva hasta la decisión sobre el Sprint Digital 30D. Tú quedas libre para la parte técnica y la entrega.</li>
-<li><b>En los leads de los anuncios, desde el primer minuto.</b> Contacto rápido, una llamada corta para ver si encaja y la reunión de diagnóstico solo con quien tiene sentido, con recordatorios para que se presente.</li>
-<li><b>En el seguimiento de las propuestas abiertas.</b> Cada empresa que no decide en la reunión tiene un siguiente paso con fecha.</li>
-<li><b>Junto a vuestro equipo, no en su lugar.</b> Vuestro equipo de prospección sigue siendo vuestro. Cada venta se reconoce a quien la originó, y cada semana compartimos qué ha pasado con sus citas para que vean el resultado de su trabajo.</li>
-</ol>
-</div></section>
-
-<style>
-.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:14px}
-.ph{border:1px solid var(--line);padding:18px 20px}
-.ph .t{color:var(--gold);font-weight:600;font-size:14px}
-.ph p{margin:.4em 0 0;font-size:15.5px}
-.model{margin-top:22px;padding:18px 20px;border-left:3px solid var(--gold);background:var(--bg2)}
-.model p{margin:.3em 0}
-</style>
-<section class="band"><div class="wrap">
-<h2>Cómo arrancaríamos</h2>
-<p>Proponemos ir por fases, cada una con indicadores que acordaremos juntos a partir del diagnóstico, para que ninguna de las dos partes avance a ciegas.</p>
-<div class="phases">
-<div class="ph"><div class="t">Corto plazo · primeras semanas</div><h3>Piloto con las reuniones de prospección</h3><p>Un closer con la guía de llamada adaptada al Sprint Digital 30D, trabajando las citas que ya genera vuestro equipo. Medimos asistencia, conversión y objeciones, y ajustamos la guía.</p></div>
-<div class="ph"><div class="t">Medio plazo · con los anuncios</div><h3>Atención rápida y más capacidad de cierre</h3><p>Cuando el proceso esté probado, se encienden los anuncios con la atención rápida al lead ya montada, y el equipo de cierre crece según el volumen real.</p></div>
-<div class="ph"><div class="t">Largo plazo</div><h3>Del sprint a la implantación</h3><p>Seguimiento de cada cliente del sprint para que la hoja de ruta se convierta en proyecto de implantación, y revisión conjunta del acuerdo con los datos acumulados.</p></div>
+<div class="pillars rv">
+<div class="pill"><b>Hoja de ruta</b><span>Fases, responsables y cronograma para los próximos 6 a 12 meses.</span></div>
+<div class="pill"><b>Iniciativas priorizadas</b><span>Proyectos ordenados por impacto y urgencia, con los primeros resultados rápidos.</span></div>
+<div class="pill"><b>Stack tecnológico</b><span>Herramientas justificadas, integración diseñada y presupuesto estimado.</span></div>
+<div class="pill"><b>KPIs y plan de cambio</b><span>Indicadores medibles y un plan para que el equipo adopte lo nuevo.</span></div>
 </div>
-<div class="model">
-<p><b>Cómo trabajamos.</b> A comisión sobre lo que se cobra, sin cuota fija. El porcentaje y qué se incluye (sprint, implantación) lo concretamos con los datos del diagnóstico. Trabajamos en vuestro CRM, con vuestros precios y condiciones por escrito, y sin prometer resultados: el objetivo de cierre se fija juntos cuando conozcamos vuestros números.</p>
 </div>
 </div></section>
 
-<style>
-.ag{display:grid;margin-top:10px;border-top:1px solid var(--line)}
-.ag div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
-.ag span{color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
-.ag p{margin:0}
-.bring{padding-left:1.1em;margin:10px 0 0}.bring li{margin-bottom:.45em}
-</style>
-<section class="band alt"><div class="wrap">
-<h2>Agenda de la llamada del lunes</h2>
-<div class="ag">
-<div><span>10 min</span><p>Lo que queréis conseguir en los próximos meses y vuestro plan con los anuncios.</p></div>
-<div><span>15 min</span><p>Cómo funciona hoy el recorrido, desde que vuestro equipo abre una conversación hasta que una empresa compra el sprint.</p></div>
-<div><span>10 min</span><p>Cómo encajaría el equipo de cierre con vuestro equipo de prospección y con los leads de los anuncios.</p></div>
-<div><span>10 min</span><p>Modelo de colaboración, piloto y próximos pasos con fechas.</p></div>
+<section class="sec" id="oferta"><div class="wrap">
+<div class="head rv"><div><div class="num">03 · Vuestra oferta</div><h2>Un recorrido completo, del diagnóstico al partner tecnológico</h2></div><p>Cada cliente puede entrar por una conversación gratuita y crecer con vosotros fase a fase. El equipo de cierre se centraría en el paso que decide todo lo demás, el Sprint Digital 30D.</p></div>
+<div class="stairs s4 rv">
+<div class="step"><i>01</i><b>Evaluación inicial</b><em>Gratis</em><small>Primera conversación</small></div>
+<div class="step"><i>02</i><b>Sprint Digital 30D</b><em>30 días</em><small>Hoja de ruta, stack, KPIs y plan de cambio</small></div>
+<div class="step"><i>03</i><b>Implantación por fases</b><em>Por fase</em><small>Presupuesto cerrado en cada fase</small></div>
+<div class="step"><i>04</i><b>Partner tecnológico</b><em>Continuidad</em><small>Sistemas optimizados y escalables</small></div>
 </div>
-<h2 style="margin-top:34px">Para aprovechar la llamada, te pedimos tener a mano</h2>
-<ul class="bring">
-<li>El precio del Sprint Digital 30D y lo que suele valer una implantación.</li>
-<li>Cuántas reuniones agenda al mes vuestro equipo de prospección y cuántas terminan en venta.</li>
-<li>Quién hace hoy esas reuniones y las objeciones que más oís.</li>
-<li>Cuándo queréis lanzar los anuncios y con qué presupuesto aproximado.</li>
-</ul>
-<p>Si te va bien, rellena antes el cuestionario de diagnóstico. Se guarda solo, así que puedes hacerlo en varias veces, y si un dato no lo tienes, déjalo en blanco y lo vemos en la llamada. Así la llamada será un diagnóstico de verdad y no una presentación genérica.</p>
-<p style="text-align:left;margin-top:18px"><a href="cuestionario.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:40px;background:var(--gold);color:#060606;font-weight:600;text-decoration:none">Abrir el cuestionario de diagnóstico →</a></p>
-</div></section>
-
-<style>
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:12px}
-.steps div{border-top:2px solid var(--gold);padding-top:10px;font-size:15.5px}
-.steps b{display:block}
-.sign{padding:34px 0 52px}
-.sign p{text-align:left;margin:0}
-.sign .n{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;margin-top:16px}
-.sign .r{color:var(--dim);font-size:15px}
-</style>
-<section class="band"><div class="wrap">
-<h2>Próximos pasos</h2>
-<div class="steps">
-<div><b>1. Cuestionario</b>Vuestras respuestas al diagnóstico.</div>
-<div><b>2. Llamada del lunes</b>Repasamos juntos el recorrido y el encaje.</div>
-<div><b>3. Informe ejecutivo</b>Nuestra recomendación con vuestros datos.</div>
-<div><b>4. Acuerdo y arranque</b>Borrador de colaboración y fecha de inicio.</div>
-</div>
-<div class="sign">
-<p>Nos vemos el lunes a las 15:00.</p>
-<p class="n">David Martínez-Bayer</p>
-<p class="r">CEO y Fundador de Closer Search</p>
-<p class="r"><a href="https://www.closersearch.com">www.closersearch.com</a> · david@closersearch.com · +34 663 347 696</p>
+<p class="foot rv">Según vuestra web. Los precios y la duración media de cada fase los confirmamos con el cuestionario.</p>
+<div class="grid cases" style="margin-top:56px">
+<div class="card rv"><span class="big">+400</span><h3>RevSuite</h3><p>Ventas B2B. Flujos de captación internos y microautomatizaciones que generaron más de 400 reuniones en 90 días. Hoy, cliente recurrente.</p></div>
+<div class="card rv"><span class="big">−90 %</span><h3>Grupo SICO</h3><p>Telecomunicaciones y energía. Un agente de WhatsApp para el seguimiento postventa que redujo las bajas tempranas y funciona 24/7.</p></div>
+<div class="card rv"><span class="big sm">Notion · Make · Workspace</span><h3>Ángeles de la Guarda</h3><p>Atención sociosanitaria a domicilio. Partner tecnológico externo, con flujos de comunicación y gestión en Notion, Make y Google Workspace.</p></div>
 </div>
 </div></section>
 
+<section class="sec alt" id="captacion"><div class="wrap">
+<div class="head rv"><div><div class="num">04 · Cómo captáis</div><h2>Hoy, prospección en frío; mañana, también anuncios</h2></div><p>Tenéis ya un motor que genera conversaciones y un plan para multiplicarlo. Las dos fuentes desembocan en el mismo punto, la reunión de diagnóstico.</p></div>
+<div class="grid">
+<div class="card rv"><span class="big">Hoy</span><h3>Equipo de prospección</h3><p>Abre conversaciones con empresas que no os conocen y agenda reuniones. Es la parte más exigente del recorrido.</p></div>
+<div class="card rv"><span class="big">Próximo</span><h3>Meta Ads y otras plataformas</h3><p>Vuestro plan para escalar. Más volumen de leads, con menos tiempo de margen para atender a cada uno.</p></div>
+<div class="card rv"><span class="big">Gratis</span><h3>Diagnóstico de digitalización</h3><p>La puerta de entrada. Un formulario corto en la web y la promesa de un diagnóstico sin compromiso.</p></div>
+<div class="card rv"><span class="big">30D</span><h3>El Sprint como decisión</h3><p>El primer compromiso real del cliente, con alcance cerrado y fecha de fin, que abre la implantación posterior.</p></div>
+</div>
+</div></section>
+
+<section class="sec" id="vemos"><div class="wrap">
+<div class="head rv"><div><div class="num">05 · Lo que vemos</div><h2>El valor se decide en la reunión de diagnóstico</h2></div><p>No es un problema de producto ni de captación. Es un problema de capacidad para llevar cada conversación hasta una decisión, justo cuando vais a multiplicar las conversaciones.</p></div>
+<div class="two" style="margin-bottom:48px">
+<div class="funnel rv" aria-label="De la prospección al cliente">
+<div class="fn"><span>Prospección y anuncios</span><i style="width:100%"><em>Conversaciones abiertas</em></i></div>
+<div class="fn"><span>Cita agendada</span><i style="width:72%"><em>Reuniones</em></i></div>
+<div class="fn"><span>Diagnóstico</span><i class="leak" style="width:40%"><em>Aquí se decide</em></i></div>
+<div class="fn"><span>Cliente del Sprint</span><i style="width:18%"></i></div>
+</div>
+<div class="rv"><p style="margin-top:0">En una pyme, decidir una inversión en transformación digital pasa casi siempre por el gerente o los socios, y rara vez se resuelve en una sola reunión. Si en esa reunión se cualifica, se diagnostica y se intenta cerrar a la vez, y además falta quien firma, la decisión se aplaza.</p><p>Con los anuncios llega una segunda situación. Un lead que deja sus datos se enfría en horas, no en días, y cada uno que no se atiende a tiempo es inversión que se pierde.</p><p class="foot" style="margin-top:6px">Embudo ilustrativo. Las proporciones reales las vemos con vuestros datos.</p></div>
+</div>
+<div class="vs">
+<div class="rv"><h3>Lo que ya funciona</h3><ul class="list">
+<li>Un discurso que conecta con el dolor del gerente, cuando no sabe por dónde empezar o sus herramientas no se hablan entre sí.</li>
+<li>Casos con nombre y resultados concretos que dan confianza antes de decidir.</li>
+<li>Un producto empaquetado, con fecha de fin y entregables, que se puede presentar y defender en una llamada.</li>
+<li>Un equipo que ya genera reuniones con empresas que no os conocían.</li>
+</ul></div>
+<div class="warn rv"><h3>Dónde se queda el valor</h3><ol class="qs" style="margin-top:0">
+<li><b>Una sola reunión para todo</b>Cualificar, diagnosticar y cerrar a la vez, sin una estructura pensada para cada paso.</li>
+<li><b>El decisor no siempre está</b>La reunión se celebra sin quien firma y la decisión se aplaza.</li>
+<li><b>Seguimiento sin dueño</b>Quien no decide en la reunión necesita un siguiente paso con fecha y responsable.</li>
+<li><b>Leads de anuncios que se enfrían</b>Hoy el formulario promete respuesta en hasta 7 días, y antes de pagar por cada lead conviene que quien os busque encuentre vuestros casos.</li>
+</ol></div>
+</div>
+</div></section>
+
+<section class="sec alt" id="equipo"><div class="wrap">
+<div class="head rv"><div><div class="num">06 · Dónde actuaría el equipo de cierre</div><h2>Cuatro frentes, un mismo método</h2></div><p>Un equipo formado en vuestra forma de trabajar, que se presenta como parte de BuzzBlend y acompaña a cada empresa hasta su decisión sobre el Sprint Digital 30D.</p></div>
+<div class="fronts">
+<div class="front rv" data-n="1"><span class="tag">Reuniones de prospección</span><h3>Cada cita, hasta la decisión</h3><p>El equipo recibe cada reunión que agenda vuestro equipo con una ficha mínima (empresa, tamaño, quién decide, qué le preocupa) y la lleva hasta el Sprint. Tú quedas libre para la consultoría y la entrega.</p></div>
+<div class="front rv" data-n="2"><span class="tag">Leads de anuncios</span><h3>Atendidos en minutos</h3><p>Contacto rápido, una llamada corta para ver si la empresa encaja y la reunión de diagnóstico solo con quien tiene sentido, con recordatorios para que se presente.</p></div>
+<div class="front rv" data-n="3"><span class="tag">Reunión de diagnóstico</span><h3>Con el decisor y con un guion</h3><p>Una conversación estructurada que entiende el proceso que más duele, su coste y la urgencia, y propone el Sprint como respuesta a lo que ha dicho el propio cliente.</p></div>
+<div class="front rv" data-n="4"><span class="tag">Seguimiento</span><h3>Ninguna propuesta abierta sin fecha</h3><p>Cada empresa que no decide en la reunión tiene un siguiente paso con fecha, y cada cliente del Sprint queda preparado para la conversación de implantación.</p></div>
+</div>
+<div class="care">
+<div class="rv"><b>Vuestro equipo, reforzado</b><p>Vuestro equipo de prospección sigue siendo vuestro. Cada venta se reconoce a quien la originó y cada semana compartimos qué ha pasado con sus citas.</p></div>
+<div class="rv"><b>Vuestro tono</b><p>Guía de llamada hecha a medida, con vuestras palabras, vuestro método y vuestros casos.</p></div>
+<div class="rv"><b>Sin promesas</b><p>Nadie promete ahorros, subvenciones ni plazos garantizados. Solo se cuentan los resultados que podáis respaldar.</p></div>
+<div class="rv"><b>Mejora continua</b><p>Objeciones y motivos de pérdida vuelven a vuestro mensaje, a vuestra web y a vuestros anuncios.</p></div>
+</div>
+</div></section>
+
+<section class="sec" id="guia"><div class="wrap">
+<div class="head rv"><div><div class="num">07 · De vuestras respuestas a la guía de llamada</div><h2>Cada respuesta construye una pieza del proceso</h2></div><p>El cuestionario no es un trámite. Con él construimos el informe operativo del equipo y la guía de llamada interactiva que acompaña cada conversación, de principio a fin.</p></div>
+<div class="flow rv">
+<div class="fl"><i>Paso 1</i><b>Cuestionario</b><span>Vuestra oferta, precios, cliente ideal, casos, equipo y planes de anuncios.</span></div>
+<div class="fl"><i>Paso 2</i><b>Informe operativo</b><span>Todo lo que el equipo debe saber de BuzzBlend, en un solo documento.</span></div>
+<div class="fl"><i>Paso 3</i><b>Equipo de cierre</b><span>Perfiles de venta consultiva B2B, seleccionados y formados con un roleplay real.</span></div>
+<div class="fl"><i>Paso 4</i><b>Guía de llamada</b><span>La herramienta que guía cada reunión, cada seguimiento y cada cierre.</span></div>
+</div>
+<div class="window rv" aria-label="Vista previa de la guía de llamada">
+<div class="wbar"><i></i><i></i><i></i><span>Guía de llamada · BuzzBlend · vista previa</span></div>
+<div class="wtabs" id="wtabs" role="tablist"></div>
+<div class="wbody"><div class="wmain" id="wmain" aria-live="polite"></div><div class="wside" id="wside"></div></div>
+</div>
+<p class="foot rv">Vista previa ilustrativa. Los textos definitivos se escriben con vuestras respuestas y los revisáis vosotros antes de usarlos.</p>
+</div></section>
+
+<section class="sec alt" id="arranque"><div class="wrap">
+<div class="head rv"><div><div class="num">08 · Cómo arrancaríamos</div><h2>Por fases, con datos reales</h2></div><p>Empezamos con una prueba acotada sobre las reuniones que ya genera vuestro equipo, para fijar objetivos con vuestros números y no con suposiciones.</p></div>
+<div class="two">
+<div class="tl rv">
+<div><i>Paso 1</i><b>Vuestras respuestas</b><p>El cuestionario de diagnóstico, para no dar nada por supuesto.</p></div>
+<div><i>Paso 2</i><b>Informe operativo y guía de llamada</b><p>Construidos con vuestro método y revisados por vosotros.</p></div>
+<div><i>Paso 3</i><b>Piloto con las reuniones de prospección</b><p>Un closer trabajando vuestras citas, con informe semanal de reuniones, asistencia y decisiones.</p></div>
+<div><i>Paso 4</i><b>Encendido de los anuncios</b><p>Con la atención rápida al lead ya montada y el equipo de cierre dimensionado al volumen real.</p></div>
+<div style="padding-bottom:0"><i>Paso 5</i><b>Del Sprint a la implantación</b><p>Seguimiento de cada cliente para que su hoja de ruta se convierta en proyecto, y revisión conjunta del acuerdo.</p></div>
+</div>
+<div class="rv">
+<p style="margin-top:0">Trabajamos con vuestras herramientas, vuestros precios y vuestras condiciones por escrito, dejando cada reunión registrada en vuestro CRM. Recibiréis informes de resultados y un análisis de objeciones y motivos de pérdida que alimenta vuestro mensaje.</p>
+<p>Una coordinación sencilla, con un grupo de WhatsApp del proyecto y una reunión breve de seguimiento cada semana con vuestro equipo de prospección, para ajustar sobre la marcha.</p>
+<div class="money"><b>0 € fijos</b><p>Sin cuota fija ni pagos por adelantado. Solo cobramos sobre lo que se cobra de las ventas que cierra el equipo. La comisión y lo que incluye se acuerdan con vosotros antes de empezar.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="final" id="siguiente"><div class="wrap">
+<div class="eyebrow rv">09 · El siguiente paso</div>
+<h2 class="rv">Contadnos BuzzBlend por dentro</h2>
+<p class="rv">Un cuestionario de diagnóstico por bloques sobre el Sprint y la implantación, vuestro cliente ideal, vuestros casos, el equipo de prospección, las reuniones y objeciones de hoy y vuestro plan de anuncios. Se guarda solo y puedes hacerlo en varias veces. Lo que no tengas, lo vemos el lunes en la llamada.</p>
+<a class="btn rv" href="cuestionario.html">Abrir el cuestionario de diagnóstico <span aria-hidden="true">→</span></a>
+</div></section>
+
+<footer class="sign"><div class="wrap">
+<div><div class="n">David Martínez-Bayer</div><div class="r">CEO y Fundador de Closer Search</div></div>
+<div class="r" style="text-align:right"><a href="https://www.closersearch.com">www.closersearch.com</a><br>david@closersearch.com · +34 663 347 696</div>
+</div></footer>
+<script>(function(){
+var d=document,nav=d.getElementById('nav'),bar=d.getElementById('bar');
+function sc(){var h=d.documentElement,y=h.scrollTop,m=h.scrollHeight-h.clientHeight;nav.classList.toggle('on',y>30);bar.style.width=(m>0?y/m*100:0)+'%';
+var cur='';d.querySelectorAll('section[id]').forEach(function(s){if(s.getBoundingClientRect().top<140)cur=s.id});
+d.querySelectorAll('.links a').forEach(function(a){a.classList.toggle('act',a.getAttribute('href')==='#'+cur)})}
+addEventListener('scroll',sc,{passive:true});sc();
+var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function count(el){var n=+el.dataset.n,dot=el.dataset.f==='dot',t0=null;if(red)return;
+function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1400),v=Math.round(n*(1-Math.pow(1-p,3)));el.textContent=dot?v.toLocaleString('es-ES'):v;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+d.querySelectorAll('.rv').forEach(function(el){io.observe(el)})}else d.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
+var T=[
+['Ficha del lead','Antes de llamar','Empresa, tamaño, sector, quién decide y origen del contacto. Todo a la vista antes de la reunión.',['Origen · prospección o anuncio','Decisor · gerente, socios o financiero','Qué le preocupa según la cita'],'Vuestro cliente ideal · El equipo de prospección'],
+['Apertura','Primeros minutos','«Gracias por el tiempo, [Nombre]. Para aprovecharlo bien, cuéntame qué os llevó a aceptar esta reunión.»',['Confirmar tiempo y agenda','Confirmar quién decide','Acordar el objetivo de la llamada'],'Reuniones y cierre hoy'],
+['Diagnóstico','El closer pregunta','«¿Qué proceso os hace perder más horas cada semana, y cuánto os cuesta al mes?»',['Herramientas que no se hablan','Datos duplicados en varios sitios','El equipo vuelve a lo de siempre'],'Vuestro cliente ideal · Pruebas y casos'],
+['Oferta','El Sprint, claro','Qué incluye el Sprint Digital 30D, qué entrega al final y por qué es el primer paso con sentido antes de implantar nada.',['Hoja de ruta 6 a 12 meses','Stack y presupuesto estimado','Plan de cambio del equipo'],'El Sprint Digital 30D'],
+['Objeciones','Si la empresa dice','«Ya tenemos a alguien de sistemas.»',['Se pregunta qué ha resuelto hasta hoy','Se explica la diferencia entre mantener y decidir','Puede participar en el Sprint'],'Objeciones'],
+['Cierre','Cuando la empresa decide','Precio, forma de pago, fecha de inicio y mensaje de bienvenida, enviables por WhatsApp o correo con un clic.',['Pago según vuestras condiciones','Fecha de la primera sesión','Bienvenida y documentación'],'El Sprint Digital 30D · La colaboración'],
+['Seguimiento','Si no decide hoy','Siguiente paso con fecha, reunión a tres con el socio si hace falta y material de vuestros casos.',['Reunión con el decisor en 72 horas','Caso parecido de vuestra cartera','Recordatorio con fecha'],'Reuniones y cierre hoy'],
+['Ficha para el CRM','Al colgar','Resultado, objeciones, motivo de pérdida y siguiente paso, con el formato de vuestro CRM para copiar y pegar.',['Resultado de la reunión','Objeción principal','Fecha del siguiente contacto'],'Herramientas y datos']];
+var tb=d.getElementById('wtabs'),mn=d.getElementById('wmain'),sd=d.getElementById('wside');if(!tb)return;
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function show(i){tb.innerHTML=T.map(function(x,j){return '<button type="button" role="tab" aria-selected="'+(j===i)+'" class="'+(j===i?'on':'')+'" data-i="'+j+'">'+esc(x[0])+'</button>'}).join('');
+var x=T[i];mn.innerHTML='<div class="lbl">'+esc(x[1])+'</div><h4>'+esc(x[2])+'</h4><div class="ans">'+x[3].map(function(a){return '<span>'+esc(a)+'</span>'}).join('')+'</div><div class="src">Se construye con · '+esc(x[4])+'</div>';
+sd.innerHTML='<b>Empresa</b>[Empresa] · [Sector]<b>Decisor</b>[Nombre] · [Cargo]<b>Origen</b>Prospección o anuncio<b>Siguiente paso</b>Según la conversación'}
+tb.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(b)show(+b.dataset.i)});
+show(2);
+})();
+</script>
 </body>
 </html>
